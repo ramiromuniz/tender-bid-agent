@@ -1,0 +1,476 @@
+{
+  "uri": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?stages=tender&limit=100&updatedFrom=2026-11-15T00:00:00&updatedTo=2026-12-13T00:00:00",
+  "version": "1.1",
+  "publishedDate": "2026-12-11T13:53:19Z",
+  "publisher": {
+    "name": "Cabinet Office",
+    "scheme": "GB-GOR",
+    "uid": "D2",
+    "uri": "https://www.gov.uk/government/organisations/cabinet-office"
+  },
+  "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "publicationPolicy": "https://www.gov.uk/government/publications/open-contracting",
+  "releases": [
+    {
+      "ocid": "ocds-h6vhtk-07d00c",
+      "id": "117384-2026",
+      "date": "2026-12-11T08:42:42Z",
+      "tag": [
+        "tender"
+      ],
+      "initiationType": "tender",
+      "tender": {
+        "id": "T2802",
+        "legalBasis": {
+          "id": "32014L0024",
+          "scheme": "CELEX"
+        },
+        "title": "Provision of Insurance and related Services to - Belfast City Council  (via Insurance Services 3 GCA RM6138 - DPS)",
+        "status": "active",
+        "classification": {
+          "scheme": "CPV",
+          "id": "66510000",
+          "description": "Insurance services"
+        },
+        "mainProcurementCategory": "services",
+        "description": "Provision of Insurance and related Services to - Belfast City Council (excluding insurance broking services) - (via Insurance Services 3 GCA RM6138 - DPS)",
+        "value": {
+          "amount": 675000,
+          "currency": "GBP"
+        },
+        "lotDetails": {
+          "maximumLotsBidPerSupplier": Infinity
+        },
+        "lots": [
+          {
+            "id": "1",
+            "title": "Combined Liability Insurance",
+            "description": "Combined Liability Insurance (via Insurance Services 3 GCA RM6138 via DPS).\n(To include: Waterfront Hall - Hirers' Public Liability; & Belfast Policing & Community Safety Partnership Combined Liability).",
+            "value": {
+              "amount": 395000,
+              "currency": "GBP"
+            },
+            "contractPeriod": {
+              "durationInDays": 360
+            },
+            "hasRenewal": false,
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "2",
+            "title": "Motor Fleet Insurance",
+            "description": "Motor Fleet Insurance (via Insurance Services 3 GCA RM6138 via DPS).",
+            "value": {
+              "amount": 280000,
+              "currency": "GBP"
+            },
+            "contractPeriod": {
+              "durationInDays": 360
+            },
+            "hasRenewal": false,
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          }
+        ],
+        "items": [
+          {
+            "id": "1",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66516000",
+                "description": "Liability insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKN"
+              }
+            ],
+            "relatedLot": "1"
+          },
+          {
+            "id": "2",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66514110",
+                "description": "Motor vehicle insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKN"
+              }
+            ],
+            "relatedLot": "2"
+          }
+        ],
+        "submissionMethod": [
+          "electronicSubmission",
+          "written"
+        ],
+        "submissionMethodDetails": "https://e-sourcingni.bravosolution.co.uk/web/login.shtml",
+        "procurementMethod": "open",
+        "procurementMethodDetails": "Open procedure",
+        "tenderPeriod": {
+          "endDate": "2027-01-22T15:00:00Z"
+        },
+        "submissionTerms": {
+          "languages": [
+            "en"
+          ],
+          "bidValidityPeriod": {
+            "endDate": "2027-04-01T23:59:59+01:00"
+          }
+        },
+        "awardPeriod": {
+          "startDate": "2027-01-22T15:05:00Z"
+        },
+        "bidOpening": {
+          "date": "2027-01-22T15:05:00Z"
+        },
+        "hasRecurrence": false
+      },
+      "buyer": {
+        "id": "GB-FTS-21397",
+        "name": "Belfast City Council"
+      },
+      "language": "en"
+    },
+    {
+      "ocid": "ocds-h6vhtk-07d06a",
+      "id": "117546-2026",
+      "date": "2026-12-11T12:01:33Z",
+      "tag": [
+        "tender"
+      ],
+      "description": "Once the deadline has passed submissions can neither be created nor submitted. It is not advisable for Suppliers to wait until the last moment before creating and dispatching a response in case of any last minute problems. Please note large files should be uploaded as early as possible to ensure transfer before deadline. If a Supplier is having problems uploading to the PCS site, then the University must be informed well in advance and depending upon the merit of the case, the University may arrange for the tender to remain open on the PCS system for a short period after the deadline time stated. System problems do not fall under the University’s remit and should be referred to PCS.\nPostbox Security: Postbox submissions cannot be accessed by anyone, including Millstream, (the provider of the Public Contracts Scotland system) until the deadline.\nFreedom of Information\nThe Freedom of Information (Scotland) Act 2002 (FOISA), which came into force on 1 January 2005, designates University of Glasgow as a Scottish public authority and therefore subject to the provisions and obligations in that Act. This means that any person who makes a valid request for information held by University of Glasgow will be entitled to receive it, unless all or part of that information can be withheld by virtue of the exemptions in that Act.\nunder the Act, University of Glasgow may be required to disclose any information held relating to your response to anyone who makes a request under that Act. Such information may only be withheld if it meets one or more of the exemptions or conditions in that Act. Even if an exemption is available University of Glasgow may nevertheless disclose requested information. Information held cannot simply be classified as “confidential\" or \"commercial in confidence\" to enable it to be protected from disclosure.\nUniversity of Glasgow may publish the names and contact details of companies who have been issued with a Questionnaire on its website.\nInformation may also be requested under the UK General Data Protection Regulation (UK GDPR) tailored by the Data Protection Act 2018 and the Environmental Information (Scotland) Regulations 2004.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=850881.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nThe University has a strong commitment to Community Benefits and seeks to engage with Bidders who have likeminded policies.  Community Benefits include, but are not limited to:\n- employment and training opportunities for priority groups\n- vocational training\n- up-skilling of the existing workforce\n- equality and diversity initiatives\n- making sub-contracting opportunities available to SMEs, the third sector and supported businesses\n- supply-chain development activity\n- building capacity in community organisations\n- educational support initiatives\n- work with schools, colleges and universities to offer work experience\nPlease advise what community benefits you commit to delivering as a result of this Contract?\n(SC Ref:850881)",
+      "initiationType": "tender",
+      "tender": {
+        "id": "PURCH2964",
+        "legalBasis": {
+          "id": "32014L0024",
+          "scheme": "CELEX"
+        },
+        "title": "PURCH2964 Provision of Payment Solution Provider",
+        "status": "active",
+        "classification": {
+          "scheme": "CPV",
+          "id": "66110000",
+          "description": "Banking services"
+        },
+        "mainProcurementCategory": "services",
+        "description": "PURCH2964 Provision of Payment Solution Provider\nTender documents available from Public Contracts Scotland.\nTender returns should be submitted via Public Contracts Scotland, no paper copies will be accepted. Should paper tenders be submitted, they will be rejected. Further to this any questions or communications regarding individual tender exercises must be sent via the Public Contracts Scotland Portal. Tender queries received through any other channel will not be answered. Should users of Public Contracts Scotland have any problems with the web site they should contact website Support Desk, contact details can be found by following the ‘Contact Us’ option on the left hand menu at http://www.publiccontractsscotland.gov.uk/default.aspx",
+        "lots": [
+          {
+            "id": "1",
+            "description": "PURCH2964 Provision of Payment Solution Provider\nThis procurement process is being conducted using the Competitive Procedure with Negotiation (CPN) in accordance with the requirements of Regulation 30 of the PC(S)R 2015. Although this procurement is being conducted under the Competitive Procedure with Negotiation (CPN), it is structured differently from a typical CPN process. This approach has been adopted to enhance the efficiency of evaluating supplier responses across both stages (SPD and ITT).\nThe University is seeking to appoint a suitably qualified and experienced supplier to provide a comprehensive payment services solution to support the collection, processing and reconciliation of domestic and international payments.  The solution shall facilitate the receipt of tuition fees, accommodation charges, commercial income and other payments from students, sponsors, agents, customers and third parties, whilst providing a secure, compliant and user-friendly payment experience.\nInterview/Demonstration Date: week commencing 15 February 2027.\nPlease refer to the PURCH2964 Payment Solution Provider - Invitation to Tender Goods or Services document for additional information.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality - Section 1 - Knowledge & Experience",
+                  "type": "quality",
+                  "description": "55%"
+                },
+                {
+                  "name": "Demonstration",
+                  "type": "quality",
+                  "description": "5%"
+                },
+                {
+                  "name": "Legal - Terms & Conditions",
+                  "type": "quality",
+                  "description": "5%"
+                },
+                {
+                  "type": "price",
+                  "description": "35%"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1800
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Period of three years with the option to extend for two periods of twelve months."
+            },
+            "secondStage": {
+              "minimumCandidates": 3,
+              "maximumCandidates": 5
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          }
+        ],
+        "items": [
+          {
+            "id": "1",
+            "deliveryAddresses": [
+              {
+                "region": "UKM82"
+              }
+            ],
+            "deliveryLocation": {
+              "description": "Glasgow"
+            },
+            "relatedLot": "1"
+          }
+        ],
+        "submissionMethod": [
+          "electronicSubmission"
+        ],
+        "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk/",
+        "selectionCriteria": {
+          "criteria": [
+            {
+              "minimum": "-Public liability insurance with a limit of indemnity of not less than five million pounds sterling (5,000,000 GBP) in relation to any one claim or series of claims;\n-Employer's liability insurance with a limit of indemnity of not less than five million pounds sterling (5,000,000 GBP);\n-Professional indemnity insurance with a limit of indemnity of not less than one million pounds sterling 1,000,000 GBP in relation to any one claim or series of claims\n- Financial Turnover Requirement: The supplier is required to provide a minimum of 2 number of years accounts clearly showing a minimum yearly turnover of 8,000,000 GBP equating to approximately 2  Estimated value of the Contract advertised."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "documentType": "technicalSelectionCriteria",
+            "id": "technical"
+          }
+        ],
+        "procurementMethod": "selective",
+        "procurementMethodDetails": "Competitive procedure with negotiation",
+        "secondStage": {
+          "successiveReduction": true,
+          "noNegotiationNecessary": true,
+          "invitationDate": "2027-01-22T00:00:00Z"
+        },
+        "coveredBy": [
+          "GPA"
+        ],
+        "tenderPeriod": {
+          "endDate": "2027-01-22T12:00:00Z"
+        },
+        "submissionTerms": {
+          "languages": [
+            "en"
+          ]
+        },
+        "hasRecurrence": false,
+        "contractTerms": {
+          "hasElectronicOrdering": true,
+          "electronicInvoicingPolicy": "allowed",
+          "hasElectronicPayment": true
+        }
+      },
+      "buyer": {
+        "id": "GB-FTS-1836",
+        "name": "University of Glasgow"
+      },
+      "language": "en"
+    },
+    {
+      "ocid": "ocds-h6vhtk-07d023",
+      "id": "117434-2026",
+      "date": "2026-12-11T10:04:24Z",
+      "tag": [
+        "tender"
+      ],
+      "description": "AWARD CRITERIA SCORING – Due to system restrictions in terms of characters permitted for this Section, full details of the scoring methodologies are contained within the Invitation to Tender, including the minimum quality threshold requirement.\nIn order to participate, bidders should register, for free, on the Public Contracts Scotland (PCS) website(www.publiccontractsscotland.gov.uk) and record their interest in this contract and download and complete all relevant documentation.\nSubmissions should be made using the PCS Postbox facility only. Email or hard copies will not be accepted. The submission must be received by the published deadline. Late tenders will not be accepted and HIE will reject any submissions received after the deadline.\nPCS also gives suppliers access to an on-line Question & Answer facility which allows queries to be submitted (anonymously), and answers published and shared with all potential bidders.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=847681.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=849286.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nRefer to tender documents\n(SC Ref:849286)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=849286",
+      "initiationType": "tender",
+      "tender": {
+        "id": "FTS061",
+        "legalBasis": {
+          "id": "32014L0024",
+          "scheme": "CELEX"
+        },
+        "title": "FTS061 Technical Accounting Advice and Support Framework",
+        "status": "active",
+        "classification": {
+          "scheme": "CPV",
+          "id": "79200000",
+          "description": "Accounting, auditing and fiscal services"
+        },
+        "mainProcurementCategory": "services",
+        "description": "HIE is looking to procure a supplier to supplement our internal knowledge with specialist technical accounting advice and, when needed, get on-site support in Inverness to prepare and review HIE’s annual accounts.\nAlthough HIE will be the primary user, the Framework will also be available for use by:\n· Wave Energy Scotland Limited (WES)\n· Orkney Research Innovation Campus  LLP (ORIC)\n· HIE Caithness and Sutherland\n· HIE Orkney\n· HIE Ventures Ltd (HIEVL)\n· Cairngorm Mountain (Scotland) Ltd (CMSL)\n· any other Contracting Authority wholly or partly under the control of, or funded by HIE, at any point during the term of this Framework (subject to case-by-case approval by HIE).\nThe Framework will be non-exclusive, HIE reserves the right, in certain circumstances, to procure services out with the Framework, where required.",
+        "value": {
+          "amount": 200000,
+          "currency": "GBP"
+        },
+        "lots": [
+          {
+            "id": "1",
+            "description": "The framework will be let from 1 April 2027 for a period of 3 years, unless terminated in accordance with the provisions of the Framework Agreement, with HIE having the option to extend for a further period or periods together no exceeding 1 year. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58 of the Public Contracts (Scotland) Regulations 2015.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Prompt Payment Standard Clause",
+                  "type": "quality",
+                  "description": "pass/fail"
+                },
+                {
+                  "name": "Cyber Security",
+                  "type": "quality",
+                  "description": "Pass/Fail"
+                },
+                {
+                  "name": "Community Benefits",
+                  "type": "quality",
+                  "description": "pass/fail"
+                },
+                {
+                  "name": "Management and Delivery Methodology",
+                  "type": "quality",
+                  "description": "30%"
+                },
+                {
+                  "name": "Management and Delivery Team",
+                  "type": "quality",
+                  "description": "25%"
+                },
+                {
+                  "name": "Fair Work Practices",
+                  "type": "quality",
+                  "description": "5%"
+                },
+                {
+                  "type": "price",
+                  "description": "40%"
+                }
+              ]
+            },
+            "value": {
+              "amount": 200000,
+              "currency": "GBP"
+            },
+            "contractPeriod": {
+              "durationInDays": 1440
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "It is anticipated that the framework will be let from 1 April 2027 for a period of 3 years, unless terminated in accordance with the provisions of the Framework Agreement, with HIE having the option to extend for a further period or periods together no exceeding 1 year"
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": true,
+            "options": {
+              "description": "Due to character limits, please refer to the Framework/Call-off contract modifications section of the Invitation to Tender document."
+            },
+            "status": "active"
+          }
+        ],
+        "items": [
+          {
+            "id": "1",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "79210000",
+                "description": "Accounting and auditing services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "79211000",
+                "description": "Accounting services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "79212500",
+                "description": "Accounting review services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66171000",
+                "description": "Financial consultancy services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "79211200",
+                "description": "Compilation of financial statements services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "79412000",
+                "description": "Financial management consultancy services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM"
+              }
+            ],
+            "relatedLot": "1"
+          }
+        ],
+        "submissionMethod": [
+          "electronicSubmission"
+        ],
+        "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+        "selectionCriteria": {
+          "criteria": [
+            {
+              "minimum": "4B.5 It is a requirement of this Framework that bidders hold, or can commit to obtain prior to the commencement of any subsequently awarded Framework, the types and levels of insurance indicated below:\nProfessional Risk Indemnity Insurance = GBP 250,000 in aggregate\nEmployers (Compulsory) Liability Insurance = GBP 5M for each and every claim - see http://www.hse.gov.uk/pubns/hse40.pdf for more information\nPublic Liability Insurance = GBP 250,000 in aggregate\n4B.6 (not scored)\nHIE as a public body must comply with HMRC IR35 provisions. Therefore, where you are bidding as a personal service company (PSC) or will be using a personal service company to provide services under the Framework please identify these PSC (s) in your response to 4B.6."
+            }
+          ]
+        },
+        "contractTerms": {
+          "performanceTerms": "Refer to the Invitation to Tender and Appendix A Scope of Requirements.",
+          "hasElectronicOrdering": true,
+          "electronicInvoicingPolicy": "allowed",
+          "hasElectronicPayment": true
+        },
+        "otherRequirements": {
+          "requiresStaffNamesAndQualifications": true
+        },
+        "procurementMethod": "open",
+        "procurementMethodDetails": "Open procedure",
+        "techniques": {
+          "hasFrameworkAgreement": true,
+          "frameworkAgreement": {
+            "maximumParticipants": 1
+          }
+        },
+        "coveredBy": [
+          "GPA"
+        ],
+        "tenderPeriod": {
+          "endDate": "2027-01-26T12:00:00Z"
+        },
+        "submissionTerms": {
+          "languages": [
+            "en"
+          ],
+          "bidValidityPeriod": {
+            "durationInDays": 90
+          }
+        },
+        "awardPeriod": {
+          "startDate": "2027-01-26T12:00:00Z"
+        },
+        "bidOpening": {
+          "date": "2027-01-26T12:00:00Z"
+        },
+        "hasRecurrence": true,
+        "recurrence": {
+          "description": "HIE reserves the right to re-tender for these services upon termination of the framework agreement or towards the end of the framework agreement, including any extension period."
+        }
+      },
+      "buyer": {
+        "id": "GB-FTS-1479",
+        "name": "Highlands and Islands Enterprise"
+      },
+      "language": "en"
+    }
+  ],
+  "links": {
+    "next": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?stages=tender&limit=100&updatedFrom=2026-11-15T00:00:00&updatedTo=2026-12-13T00:00:00&cursor=UEFHRTI="
+  }
+}
