@@ -40,7 +40,8 @@ uv run mypy
 
 Fetches tender notices from the [Find a Tender](https://www.find-tender.service.gov.uk/) OCDS API, keeps insurance
 ones (CPV `6651xxxx` or `66000000`), and saves their raw JSON to `data/raw/releases/`. The next run continues from the
-saved watermark in `data/state/watermark.json`.
+saved watermark in `data/state/watermark.json`. Notices that fail validation go to
+`data/quarantine/` with the errors, instead of being dropped.
 
 ```bash
 uv run python -m tender_bid_agent.ingestion                       # since last run (first run: last 7 days)
