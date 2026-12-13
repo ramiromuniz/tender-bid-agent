@@ -81,8 +81,8 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
 
 ## Milestones (no deadlines; I build when I can)
 
-- [ ] **M0 Foundations:** repo structure, uv, ruff, mypy, pytest, pre-commit, GitHub Actions CI, PR template, branch protection, README skeleton, DECISIONS.md, docs/learning-log.md
-- [ ] **M1 Ingestion:** Find a Tender client (check the current API docs first, don't guess endpoints), filter insurance tenders, Pydantic models for notices and lots, save raw JSON, tests using recorded fixtures (no live API calls in CI)
+- [x] **M0 Foundations:** repo structure, uv, ruff, mypy, pytest, pre-commit, GitHub Actions CI, PR template, branch protection, README skeleton, DECISIONS.md, docs/learning-log.md
+- [x] **M1 Ingestion:** Find a Tender client (check the current API docs first, don't guess endpoints), filter insurance tenders, Pydantic models for notices and lots, save raw JSON, tests using recorded fixtures (no live API calls in CI)
 - [ ] **M2 Azure foundations:** budget alert, resource group, Bicep, Key Vault, Storage, managed identity, GitHub OIDC; ingestion running as a timer-triggered Azure Function
 - [ ] **M3 Knowledge + rules + extraction:** fictional insurer's appetite and policy docs, YAML rules engine (bid / no-bid / refer), field extraction with Document Intelligence + Azure OpenAI structured outputs; start the golden dataset
 - [ ] **M4 Evals:** golden set (I label tenders myself), per-field extraction metrics, decision accuracy, eval gate in CI
@@ -94,5 +94,19 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
 
 ## Current status
 
-- Planning done in chat (13 Dec 2026). Next: **M0**.
-- Update this section at the end of every session: what's done, what's next, open questions. This is the handover between sessions.
+- **2026-12-13:** M0 done (PR #1). uv + Python 3.12, src layout, ruff, strict mypy, pytest, pre-commit (incl. gitleaks),
+  GitHub Actions CI (`checks` job), PR template, DECISIONS.md (D001–D006), learning log. Repo is **public**.
+  `main` protected by ruleset `protect-main` (PR required, squash only, `checks` must pass and be up to date, no bypass).
+- **2026-12-13:** M1 done (PR #3). `src/tender_bid_agent/ingestion/`: Pydantic OCDS models, CPV insurance filter
+  (`6651*` or `66000000`, D007), httpx client (links.next pagination, Retry-After backoff, same-host check), local raw store +
+  watermark (D009: overlap 5 min, at-least-once, idempotent), CLI `python -m tender_bid_agent.ingestion`. 46 tests on recorded
+  fixtures (OGL, `parties` stripped). Verified live: Belfast City Council tender (liability + motor fleet lots) saved.
+  API facts (checked 2026-12-13): no API key, no CPV filter server-side, lot CPVs live on `tender.items[].relatedLot`, `documents` usually empty.
+- **Next:** M2 Azure foundations. Before creating anything paid: budget alert first, and tell Ramiro the cost.
+  Carry into M2: Blob-backed `RawReleaseStore`/`WatermarkStore`; watermark only moves forward (`max`); quarantine invalid releases
+  (dead-letter) instead of dropping them; confirm the Functions timer trigger runs as a singleton.
+  Later (M8): invalid-count metric + alert, circuit breaker on high invalid rate.
+- **Notes for future sessions:** Windows dev machine. PowerShell 5.1 adds a BOM when writing UTF-8, which breaks TOML: write files with the Write tool or Python, not `Set-Content`.
+  Third-party GitHub Actions are pinned to commit SHAs (setup-uv has no floating major tag).
+  Interview questions: focus on AI/system design, not git mechanics (Ramiro's preference).
+  After Ramiro says a PR is merged, verify with `gh pr view` before branching from `main`.
