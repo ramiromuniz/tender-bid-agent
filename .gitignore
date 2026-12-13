@@ -1,0 +1,38 @@
+# --- Secrets: never commit. Real values live in .env locally and Azure Key Vault in the cloud.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+local.settings.json
+
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- uv / virtual environments
+.venv/
+
+# --- Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Local data downloads (raw API responses, tender packs). Test fixtures live in tests/fixtures/.
+data/
+
+# --- Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Claude Code local settings
+.claude/settings.local.json
