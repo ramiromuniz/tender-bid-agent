@@ -139,5 +139,11 @@ def run_incremental(
         updated_from = last - WINDOW_OVERLAP if last is not None else now - default_lookback
 
     result = ingest_window(client, stores, updated_from=updated_from, updated_to=now)
-    stores.watermarks.write(now)
+
+    # Only move forward: a slow run finishing after a newer one must not pull it back.
+    latest = stores.watermarks.read()
+    if latest is None or now > latest:
+        stores.watermarks.write(now)
+    else:
+        logger.info("Watermark already at %s; not moving it back to %s", latest, now)
     return result

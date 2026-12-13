@@ -103,6 +103,16 @@ def test_next_run_starts_from_watermark_minus_overlap(api: FakeApi, tmp_path: Pa
     assert api.requests[0].url.params["updatedFrom"] == "2026-12-12T11:55:00"
 
 
+def test_watermark_never_moves_backwards(api: FakeApi, tmp_path: Path) -> None:
+    stores = local_stores(tmp_path)
+    newer = NOW + timedelta(hours=1)  # a later run already finished
+    stores.watermarks.write(newer)
+
+    run_incremental(api.client(), stores, now=NOW, since=NOW - timedelta(hours=2))
+
+    assert stores.watermarks.read() == newer
+
+
 def test_watermark_not_advanced_when_run_fails(tmp_path: Path) -> None:
     previous = NOW - timedelta(hours=24)
     stores = local_stores(tmp_path)
