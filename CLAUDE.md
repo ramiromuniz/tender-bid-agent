@@ -33,6 +33,7 @@ I don't need to type every line myself. You can write the code. But I must under
 Finding relevant tenders, checking them against risk appetite and company policy, and drafting the submission takes days of manual work.
 
 **What the system does:** acting for a **fictional insurer**:
+
 1. Finds new insurance tenders on Find a Tender (UK central procurement platform, public OCDS API; insurance CPV codes 66510000 and 66000000).
 2. Reads the tender documents and extracts structured fields.
 3. Checks each lot against the insurer's risk appetite and policies: **hard rules in code**, plus LLM judgement that **cites its sources**.
@@ -110,3 +111,5 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
   Third-party GitHub Actions are pinned to commit SHAs (setup-uv has no floating major tag).
   Interview questions: focus on AI/system design, not git mechanics (Ramiro's preference).
   After Ramiro says a PR is merged, verify with `gh pr view` before branching from `main`.
+
+- **IMPORTANT:** I need you to not be verobse in your answers. I want to read the code and understand it, not read a long explanation. If you need to explain something, do it in a few sentences with a concrete example. Make sure the concept is clear and the example is relevant. If you can't explain it in a few sentences, break it down into smaller parts.
