@@ -1,0 +1,11 @@
+[project]
+name = "tender-bid-agent"
+version = "0.1.0"
+description = "Agent that finds UK public-sector insurance tenders, triages them against a fictional insurer's risk appetite, and drafts submission packs for underwriter approval."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"

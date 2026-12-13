@@ -1,0 +1,2 @@
+# Store and check out text files with LF line endings on every OS (avoids Windows/Linux diff noise in CI).
+* text=auto eol=lf
