@@ -48,3 +48,32 @@ One short entry per real decision: context, options, choice, why. Newest at the 
 - **Context:** Developing on Windows (CRLF) while CI and containers run Linux (LF).
 - **Choice:** `.gitattributes` with `* text=auto eol=lf`.
 - **Why:** Avoids whole-file diffs and hook failures caused purely by line-ending differences.
+
+## D007: Insurance filter = any CPV starting `6651`, or exactly `66000000` (2026-12-13)
+
+- **Context:** The Find a Tender API has no server-side CPV filter, so we filter client-side. Per-lot CPV codes sit on
+  `tender.items[]` (linked by `relatedLot`), not on the lot. `66000000` is the parent of *all* financial services (banking too).
+- **Options:** A) exact match on 66510000/66000000; B) prefix `6651` on tender + item codes, plus exact 66000000; C) prefix `66`.
+- **Choice:** B.
+- **Why:** A misses tenders tagged only with child codes (e.g. 66514110 motor). C lets in banking, pensions, treasury
+  (seen live: 66110000 payment services, 66171000 accounting advice). B catches all insurance codes; a tender tagged
+  only `66000000` may still be non-insurance, and the triage step can reject it later.
+
+## D008: Sync `httpx` client; tests use hand-picked recorded fixtures with `httpx.MockTransport` (2026-12-13)
+
+- **Context:** Need an HTTP client and tests that never call the live API in CI.
+- **Options:** client: `requests`, sync `httpx`, async `httpx`. Tests: hand-picked fixtures + MockTransport, or VCR cassettes.
+- **Choice:** sync `httpx` + hand-picked fixtures.
+- **Why:** A few requests per run, so async adds complexity for no gain. `httpx` is typed and has a built-in mock transport.
+  Hand-picked fixtures make each test's scenario explicit (multi-lot, no lot value, banking near-miss); cassettes are
+  large, opaque and can silently change when re-recorded. Fixtures have `parties` removed: the repo is public and it holds personal contact details.
+
+## D009: Incremental ingestion: watermark + overlap, at-least-once, raw-first, insurance-only storage (2026-12-13)
+
+- **Context:** Ingestion runs on a schedule (Azure Function in M2) and must not miss or duplicate notices.
+- **Choice:** Query `updatedFrom = last watermark − 5 min`. Advance the watermark only after the whole window succeeds.
+  Save each matching release's raw JSON keyed by release id (overwrite = idempotent). Store only insurance matches.
+- **Why:** A crash repeats the window instead of losing it (at-least-once); idempotent saves make repeats and the overlap
+  harmless. Raw-first lets better parsers re-process old data without re-calling the API. Non-insurance notices are
+  ~98% of volume and can be re-fetched from the API if the filter changes, so storing them isn't worth it.
+- **Known gap:** a release that fails validation is logged and skipped; it isn't quarantined. Revisit if this happens in practice.

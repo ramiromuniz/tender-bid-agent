@@ -6,7 +6,7 @@
 
 ![CI](https://github.com/ramiromuniz/tender-bid-agent/actions/workflows/ci.yml/badge.svg)
 
-**Status:** early development (M0 Foundations). Metrics, architecture diagram and demo will live here.
+**Status:** early development (M1 Ingestion). Metrics, architecture diagram and demo will live here.
 
 ## Why
 
@@ -35,6 +35,19 @@ uv run pytest                    # tests
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
 ```
+
+## Run ingestion
+
+Fetches tender notices from the [Find a Tender](https://www.find-tender.service.gov.uk/) OCDS API, keeps insurance
+ones (CPV `6651xxxx` or `66000000`), and saves their raw JSON to `data/raw/releases/`. The next run continues from the
+saved watermark in `data/state/watermark.json`.
+
+```bash
+uv run python -m tender_bid_agent.ingestion                       # since last run (first run: last 7 days)
+uv run python -m tender_bid_agent.ingestion --since 2026-12-01    # backfill from a date
+```
+
+Notice data: Open Government Licence v3.0.
 
 ## Project docs
 

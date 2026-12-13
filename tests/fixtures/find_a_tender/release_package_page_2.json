@@ -1,0 +1,958 @@
+{
+  "uri": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?stages=tender&limit=100&updatedFrom=2026-11-15T00:00:00&updatedTo=2026-12-13T00:00:00",
+  "version": "1.1",
+  "publishedDate": "2026-12-11T13:53:19Z",
+  "publisher": {
+    "name": "Cabinet Office",
+    "scheme": "GB-GOR",
+    "uid": "D2",
+    "uri": "https://www.gov.uk/government/organisations/cabinet-office"
+  },
+  "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "publicationPolicy": "https://www.gov.uk/government/publications/open-contracting",
+  "releases": [
+    {
+      "ocid": "ocds-h6vhtk-07cc82",
+      "id": "116030-2026",
+      "date": "2026-12-08T11:57:24Z",
+      "tag": [
+        "tender"
+      ],
+      "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=850374.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:850374)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=850374",
+      "initiationType": "tender",
+      "tender": {
+        "id": "ocds-h6vhtk-07cc82",
+        "legalBasis": {
+          "id": "32014L0024",
+          "scheme": "CELEX"
+        },
+        "title": "Provision of Insurance and Risk Related Services 2027 to Dunbritton Housing Association Limited",
+        "status": "active",
+        "classification": {
+          "scheme": "CPV",
+          "id": "66510000",
+          "description": "Insurance services"
+        },
+        "mainProcurementCategory": "services",
+        "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for property, legal liabilities and other general insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+        "lotDetails": {
+          "maximumLotsBidPerSupplier": Infinity
+        },
+        "lots": [
+          {
+            "id": "1",
+            "title": "Insurance and risk related services associated with Property, legal liability and other general (non-life) insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for property, legal liabilities and other general insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "2",
+            "title": "Insurance and risk related services associated with Cyber insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for cyber insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "3",
+            "title": "Insurance and risk related services associated with Terrorism (Pool Re) insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for terrorism (pool re) insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "4",
+            "title": "Insurance and risk related services associated with Terrorism (Non-Pool Re) insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for terrorism (non-poo re) insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "5",
+            "title": "Insurance and risk related services associated with Directors' and Officers' insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for directors' and officers' insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "6",
+            "title": "Insurance and risk related services associated with Professional Indemnity insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for professional indemnity insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "7",
+            "title": "Insurance and risk related services associated with Crime / Fidelity insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for fidelity/crime insurances as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          },
+          {
+            "id": "8",
+            "title": "Insurance and risk related services associated with Alternative Risk Financing insurable risks as required by Dunbritton Housing Association Limited",
+            "description": "The scope of the Contract includes the provision of insurance cover, brokerage services (where applicable), professional advice, claims management and loss control services for Alternative Risk Financing as required by Dunbritton Housing Association Limited for a period of three years commencing 01.04.2027, with the option to extend by up to a further two years at Dunbritton Housing Association Limited’s sole discretion. Bids are invited from suitably qualified and experienced insurance brokers and direct insurers. The Contract will follow the Competitive Flexible Procedure with bidders being selected on the basis of the responses contained in the pre qualifying SPD. Bidders will be expected have the capability, capacity, financial and economic standing and experience to perform the contract. SPDs must be completed in full with all relevant information supplied. The Contract will be awarded on the basis of Most Economically Advantageous Tender, with specific evaluation criteria detailed within the Invitation To Tender and contract documents.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "70"
+                },
+                {
+                  "type": "price",
+                  "description": "30"
+                }
+              ]
+            },
+            "contractPeriod": {
+              "durationInDays": 1080
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Dunbritton Housing Association Limited will consider entering into Long term agreements with the bidder and/or the risk carriers proposed by the bidder, for 3 years (or 3 periods of insurance), with the option to extend the award period by up to 2 further years (or 2 periods of insurance), subject to satisfactory service, performance and cost."
+            },
+            "secondStage": {
+              "minimumCandidates": 4,
+              "maximumCandidates": 4
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          }
+        ],
+        "items": [
+          {
+            "id": "1",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66000000",
+                "description": "Financial and insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513100",
+                "description": "Legal expenses insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513200",
+                "description": "Contractor's all-risk insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515200",
+                "description": "Property insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515411",
+                "description": "Pecuniary loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516000",
+                "description": "Liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516400",
+                "description": "General liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516500",
+                "description": "Professional liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "1"
+          },
+          {
+            "id": "2",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "2"
+          },
+          {
+            "id": "3",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515200",
+                "description": "Property insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "3"
+          },
+          {
+            "id": "4",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515200",
+                "description": "Property insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "4"
+          },
+          {
+            "id": "5",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513100",
+                "description": "Legal expenses insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515411",
+                "description": "Pecuniary loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516000",
+                "description": "Liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516400",
+                "description": "General liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516500",
+                "description": "Professional liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "5"
+          },
+          {
+            "id": "6",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513100",
+                "description": "Legal expenses insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515411",
+                "description": "Pecuniary loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516000",
+                "description": "Liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516400",
+                "description": "General liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "6"
+          },
+          {
+            "id": "7",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66000000",
+                "description": "Financial and insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "7"
+          },
+          {
+            "id": "8",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "66510000",
+                "description": "Insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66000000",
+                "description": "Financial and insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513000",
+                "description": "Legal insurance and all-risk insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513100",
+                "description": "Legal expenses insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66513200",
+                "description": "Contractor's all-risk insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515000",
+                "description": "Damage or loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515100",
+                "description": "Fire insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515200",
+                "description": "Property insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515410",
+                "description": "Financial loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66515411",
+                "description": "Pecuniary loss insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516000",
+                "description": "Liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516400",
+                "description": "General liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66516500",
+                "description": "Professional liability insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66517300",
+                "description": "Risk management insurance services"
+              },
+              {
+                "scheme": "CPV",
+                "id": "66518100",
+                "description": "Insurance brokerage services"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM81"
+              }
+            ],
+            "relatedLot": "8"
+          }
+        ],
+        "participationFees": [
+          {
+            "id": "1",
+            "type": [
+              "document"
+            ]
+          }
+        ],
+        "submissionMethod": [
+          "electronicSubmission"
+        ],
+        "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk/",
+        "documents": [
+          {
+            "documentType": "economicSelectionCriteria",
+            "id": "economic"
+          },
+          {
+            "documentType": "technicalSelectionCriteria",
+            "id": "technical"
+          }
+        ],
+        "procurementMethod": "selective",
+        "procurementMethodDetails": "Competitive procedure with negotiation",
+        "coveredBy": [
+          "GPA"
+        ],
+        "tenderPeriod": {
+          "endDate": "2027-01-07T17:00:00Z"
+        },
+        "secondStage": {
+          "invitationDate": "2027-01-08T00:00:00Z"
+        },
+        "submissionTerms": {
+          "languages": [
+            "en"
+          ],
+          "bidValidityPeriod": {
+            "endDate": "2027-03-31T23:59:59+01:00"
+          }
+        },
+        "hasRecurrence": false
+      },
+      "buyer": {
+        "id": "GB-FTS-28119",
+        "name": "Dunbritton Housing Association"
+      },
+      "language": "en"
+    },
+    {
+      "ocid": "ocds-h6vhtk-07d0ac",
+      "id": "117656-2026",
+      "date": "2026-12-11T13:53:19Z",
+      "tag": [
+        "tender"
+      ],
+      "description": "This procurement will be conducted using a two-stage Restricted Procedure.\nApplicants must complete and submit the Single Procurement Document (SPD) in accordance with the accompanying SPD Guidance document.\nThe Council intends to invite the five highest-ranked qualifying applicants to Stage 2, subject to the published shortlisting and equal-scoring arrangements.\nApplicants should refer to the SPD Guidance for full details of the selection criteria, minimum requirements, evaluation methodology and submission instructions.\nAll clarification requests must be submitted through Public Contracts Scotland.                                                     Important: Serious Organised Crime\nFife Council's TN1 V2.5.docx specifically instructs officers to include the Council's SOC statement within the Contract Notice's Additional Information section.\nThis covers:\nProportionate supplier checks.\nPotential information sharing with Police Scotland.\nThe applicable SOC declaration requirements.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=850882.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nTenderers shall provide a Community Benefits delivery plan/ methodology as part of their tender submission, fully describing how they would intend to:-\nEngage with the targeted unemployed persons and demonstrate an understanding of their employment-related needs;\nEngage with or provide the employability services required to support the    targeted unemployed persons;\nWork with their sub-sub-contractors and suppliers who will provide the training placement and employment opportunities;\nEnsure that each employed individual has a high quality experience maximising their chances of gaining and sustaining longer term future employment, describing the likely various stages of involvement and support to be given.\n(SC Ref:850882)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=850882",
+      "initiationType": "tender",
+      "tender": {
+        "id": "CW0356",
+        "legalBasis": {
+          "id": "32014L0024",
+          "scheme": "CELEX"
+        },
+        "title": "Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife",
+        "status": "active",
+        "classification": {
+          "scheme": "CPV",
+          "id": "45331100",
+          "description": "Central-heating installation work"
+        },
+        "mainProcurementCategory": "works",
+        "description": "Fife Council requires a Framework for Heating Installation Services to Domestic Properties including labour only Elements and Gas\nServicing",
+        "value": {
+          "amount": 14000000,
+          "currency": "GBP"
+        },
+        "lots": [
+          {
+            "id": "1",
+            "description": "Fife Council is seeking to establish a multi-supplier Framework Agreement for the provision of Heating Installation Services throughout Fife.\nThe Framework Agreement will support Fife Council's Building Services in delivering planned heating installation and replacement programmes within domestic properties, supplementing the Council's directly employed workforce.\nThe scope of works will include, but is not limited to:\nComplete and partial gas central heating installations and replacements.\nBoiler-only replacements.\nRadiator installations and replacements.\nAssociated gas and electrical installation works.\nSystem flushing, cleaning and inhibitor treatment.\nInstallation of carbon monoxide detection systems.\nTesting, commissioning and certification.\nAssociated builderswork, making good and ancillary works.\nLabour-only heating installation works and other instructed works.\nThe Framework Agreement will be procured through a two-stage Restricted Procedure.\nStage 1 will involve assessment of applicants through the Single Procurement Document (SPD), including their economic and financial standing and technical and professional ability.\nFollowing completion of Stage 1, the Council intends to invite the five highest-ranked qualifying applicants to participate in Stage 2, subject to the shortlisting arrangements detailed in the procurement documentation.\nStage 2 will involve the submission and evaluation of tenders against the published award criteria.\nThe detailed specification, pricing schedules and contractual requirements will be issued to shortlisted applicants as part of the Stage 2 Invitation to Tender. Additional information: CW0356 will follow a two-stage Restricted Procedure. Applicants must submit an SPD at Stage 1 in accordance with the SPD Guidance. The Council intends to invite the five highest-ranked qualifying applicants to Stage 2, including any tied at fifth place. Shortlisted applicants will receive the Invitation to Tender. Clarifications must be submitted through PCS.",
+            "awardCriteria": {
+              "criteria": [
+                {
+                  "name": "Quality",
+                  "type": "quality",
+                  "description": "40"
+                },
+                {
+                  "type": "price",
+                  "description": "60"
+                }
+              ]
+            },
+            "value": {
+              "amount": 14000000,
+              "currency": "GBP"
+            },
+            "contractPeriod": {
+              "durationInDays": 720
+            },
+            "hasRenewal": true,
+            "renewal": {
+              "description": "Optional 2 year extension"
+            },
+            "secondStage": {
+              "minimumCandidates": 5,
+              "maximumCandidates": 5
+            },
+            "selectionCriteria": {
+              "description": "he Council intends to invite the five highest-ranked applicants who satisfy the mandatory exclusion and selection requirements to participate in Stage 2 of the Restricted Procedure.\nApplicants will be ranked according to their scores against the published technical and professional ability selection criteria, as detailed in the SPD Guidance document.\nWhere applicants achieve equal scores at fifth position, all applicants achieving that score may be invited to participate in Stage 2, subject to satisfying the mandatory selection requirements."
+            },
+            "submissionTerms": {
+              "variantPolicy": "notAllowed"
+            },
+            "hasOptions": false,
+            "status": "active"
+          }
+        ],
+        "items": [
+          {
+            "id": "1",
+            "additionalClassifications": [
+              {
+                "scheme": "CPV",
+                "id": "45333000",
+                "description": "Gas-fitting installation work"
+              }
+            ],
+            "deliveryAddresses": [
+              {
+                "region": "UKM72"
+              }
+            ],
+            "deliveryLocation": {
+              "description": "Fife wide"
+            },
+            "relatedLot": "1"
+          }
+        ],
+        "submissionMethod": [
+          "electronicSubmission"
+        ],
+        "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+        "communication": {
+          "atypicalToolUrl": "http://www.publiccontractsscotland.gov.uk"
+        },
+        "selectionCriteria": {
+          "criteria": [
+            {
+              "type": "suitability",
+              "description": "Applicants must demonstrate that all gas installation works will be undertaken by appropriately qualified and Gas Safe registered businesses and personnel.\nAll associated electrical installation works must be undertaken by suitably qualified and competent personnel, with the relevant business holding NICEIC or SELECT registration, or an equivalent recognised accreditation.\nWhere specialist works are undertaken by subcontractors, applicants must demonstrate that the relevant subcontractors hold the necessary registrations, accreditations and competencies.\nSupporting evidence must be provided upon request.",
+              "appliesTo": [
+                "supplier"
+              ]
+            }
+          ]
+        },
+        "documents": [
+          {
+            "documentType": "economicSelectionCriteria",
+            "id": "economic"
+          },
+          {
+            "documentType": "technicalSelectionCriteria",
+            "id": "technical"
+          }
+        ],
+        "contractTerms": {
+          "performanceTerms": "The successful contractors will be required to comply with the terms and conditions of the Framework Agreement and associated call-off contracts, including all applicable health and safety legislation, technical specifications, Gas Safe registration requirements, NICEIC/SELECT or equivalent electrical accreditation, insurance requirements and relevant statutory obligations.\nContractors will also be required to comply with the Council's requirements relating to quality assurance, programme delivery, environmental management, Fair Work First, supply chain management and prompt payment, as applicable.\nFull contract performance requirements will be detailed within the Stage 2 Invitation to Tender documentation.",
+          "hasElectronicOrdering": true,
+          "electronicInvoicingPolicy": "allowed",
+          "hasElectronicPayment": true
+        },
+        "procurementMethod": "selective",
+        "procurementMethodDetails": "Restricted procedure",
+        "techniques": {
+          "hasFrameworkAgreement": true,
+          "frameworkAgreement": {
+            "maximumParticipants": 3
+          }
+        },
+        "coveredBy": [
+          "GPA"
+        ],
+        "tenderPeriod": {
+          "endDate": "2027-01-22T12:00:00Z"
+        },
+        "secondStage": {
+          "invitationDate": "2027-03-12T00:00:00Z"
+        },
+        "submissionTerms": {
+          "languages": [
+            "en"
+          ],
+          "bidValidityPeriod": {
+            "durationInDays": 180
+          }
+        },
+        "hasRecurrence": false
+      },
+      "buyer": {
+        "id": "GB-FTS-2273",
+        "name": "Fife Council"
+      },
+      "language": "en"
+    }
+  ]
+}
