@@ -76,4 +76,36 @@ One short entry per real decision: context, options, choice, why. Newest at the 
 - **Why:** A crash repeats the window instead of losing it (at-least-once); idempotent saves make repeats and the overlap
   harmless. Raw-first lets better parsers re-process old data without re-calling the API. Non-insurance notices are
   ~98% of volume and can be re-fetched from the API if the filter changes, so storing them isn't worth it.
-- **Known gap:** a release that fails validation is logged and skipped; it isn't quarantined. Revisit if this happens in practice.
+- **Update:** the validation gap is closed by D013 (quarantine).
+
+## D010: Stay on GitHub Actions for CI/CD, not Azure DevOps Pipelines (2026-12-13)
+
+- **Context:** Ramiro knows Azure DevOps from work; CI already runs on GitHub Actions.
+- **Options:** A) GitHub Actions; B) code on GitHub, pipelines in Azure DevOps; C) move repo + pipelines to Azure DevOps.
+- **Choice:** A.
+- **Why:** Code, PRs and CI results in one public place; free for public repos; already working. B adds a second system and
+  a GitHub↔Azure DevOps connection to secure; C loses the public portfolio. Concepts map 1:1 (pipeline/job/task ≈ workflow/job/action).
+
+## D011: GitHub signs in to Azure as a user-assigned managed identity with a federated credential (2026-12-13)
+
+- **Context:** The deploy workflow needs Azure access without a stored secret (OIDC).
+- **Options:** A) user-assigned managed identity + federated credential; B) Entra app registration (service principal) + federated credential.
+- **Choice:** A.
+- **Why:** Lives in the resource group and is declared in Bicep with everything else; no app registration to manage.
+  Trust is scoped to `repo:ramiromuniz/tender-bid-agent` on `main`. B is the classic enterprise pattern, but sits outside the resource group.
+
+## D012: Create Key Vault now, empty, with RBAC access (2026-12-13)
+
+- **Context:** With managed identity and OIDC there are currently no secrets to store.
+- **Options:** A) create it now; B) wait for the first real secret.
+- **Choice:** A.
+- **Why:** Costs ~$0 when unused, so the pattern (RBAC, managed identity access) is ready when a secret appears.
+  Principle stays: avoid secrets first (managed identity), store them in Key Vault only if they must exist.
+
+## D013: Quarantine invalid notices; watermark only moves forward (2026-12-13)
+
+- **Context:** Skipping invalid notices meant silent data loss (the watermark moves past them). Overlapping runs could move the watermark back.
+- **Choice:** Save failed notices with their validation errors to `quarantine/` and count them. After a successful run, write the
+  watermark only if it is later than the stored one.
+- **Why:** Nothing is dropped silently; quarantined notices can be inspected and re-processed after a model fix.
+  A slow run finishing late can't pull the watermark back. Alerts on quarantine counts come later with monitoring.

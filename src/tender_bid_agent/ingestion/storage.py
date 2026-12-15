@@ -1,10 +1,8 @@
-"""Where ingested data goes.
+"""Where ingestion data goes: saved tenders, quarantined notices, and the watermark.
 
-Raw first: we store each matching release exactly as the API sent it, so a better parser
-later can re-read old data without calling the API again.
-
-Stores are defined by a Protocol (an interface): local disk now, Azure Blob Storage in M2,
-same methods, so the pipeline doesn't care which one it gets.
+Every store saves JSON documents by name. The local versions write to disk; the Azure
+versions (blob_storage.py) write to Blob Storage. The pipeline only sees the Protocols,
+so it works with either.
 """
 
 import json
@@ -12,26 +10,57 @@ import os
 import re
 import tempfile
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-# Release ids come from the API (untrusted) and become file names: allow only safe characters.
-_SAFE_RELEASE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,99}$")
+# Names come from the API (untrusted) and become file/blob names: allow only safe characters.
+_SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,99}$")
 
 
-class InvalidReleaseIdError(ValueError):
+class InvalidDocumentNameError(ValueError):
     pass
 
 
-class RawReleaseStore(Protocol):
-    def save(self, release_id: str, raw: Mapping[str, Any]) -> None: ...
+def validate_document_name(name: str) -> str:
+    if not _SAFE_NAME.fullmatch(name):
+        raise InvalidDocumentNameError(f"Unsafe document name: {name!r}")
+    return name
+
+
+def to_json_text(document: Mapping[str, Any]) -> str:
+    return json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+
+
+def dump_watermark(value: datetime) -> str:
+    if value.tzinfo is None:
+        raise ValueError("watermark must be timezone-aware")
+    return json.dumps({"updated_to": value.isoformat()}) + "\n"
+
+
+def parse_watermark(text: str | bytes) -> datetime:
+    return datetime.fromisoformat(json.loads(text)["updated_to"])
+
+
+class JsonDocumentStore(Protocol):
+    def save(self, name: str, document: Mapping[str, Any]) -> None: ...
 
 
 class WatermarkStore(Protocol):
     def read(self) -> datetime | None: ...
 
     def write(self, value: datetime) -> None: ...
+
+
+@dataclass(frozen=True)
+class IngestionStores:
+    releases: JsonDocumentStore  # insurance tenders, raw JSON
+    quarantine: JsonDocumentStore  # notices that failed validation, kept for inspection
+    watermarks: WatermarkStore  # "checked up to" time
+
+
+# ---------------------------------------------------------------- local disk
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -47,38 +76,35 @@ def _atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
-class LocalRawReleaseStore:
-    """Saves each release to ``<base_dir>/releases/<release_id>.json``.
+class LocalJsonStore:
+    """Saves ``<folder>/<name>.json``. Saving the same name again overwrites (idempotent)."""
 
-    Idempotent: saving the same release again overwrites it, so re-runs never duplicate.
-    """
+    def __init__(self, folder: Path) -> None:
+        self.folder = folder
 
-    def __init__(self, base_dir: Path) -> None:
-        self.releases_dir = base_dir / "releases"
+    def path_for(self, name: str) -> Path:
+        return self.folder / f"{validate_document_name(name)}.json"
 
-    def path_for(self, release_id: str) -> Path:
-        if not _SAFE_RELEASE_ID.fullmatch(release_id):
-            raise InvalidReleaseIdError(f"Unsafe release id: {release_id!r}")
-        return self.releases_dir / f"{release_id}.json"
-
-    def save(self, release_id: str, raw: Mapping[str, Any]) -> None:
-        text = json.dumps(raw, ensure_ascii=False, indent=2) + "\n"
-        _atomic_write_text(self.path_for(release_id), text)
+    def save(self, name: str, document: Mapping[str, Any]) -> None:
+        _atomic_write_text(self.path_for(name), to_json_text(document))
 
 
 class LocalWatermarkStore:
-    """Remembers the end of the last successful ingestion window ("checked up to")."""
-
     def __init__(self, path: Path) -> None:
         self.path = path
 
     def read(self) -> datetime | None:
         if not self.path.exists():
             return None
-        data = json.loads(self.path.read_text(encoding="utf-8"))
-        return datetime.fromisoformat(data["updated_to"])
+        return parse_watermark(self.path.read_text(encoding="utf-8"))
 
     def write(self, value: datetime) -> None:
-        if value.tzinfo is None:
-            raise ValueError("watermark must be timezone-aware")
-        _atomic_write_text(self.path, json.dumps({"updated_to": value.isoformat()}) + "\n")
+        _atomic_write_text(self.path, dump_watermark(value))
+
+
+def local_stores(data_dir: Path) -> IngestionStores:
+    return IngestionStores(
+        releases=LocalJsonStore(data_dir / "raw" / "releases"),
+        quarantine=LocalJsonStore(data_dir / "quarantine"),
+        watermarks=LocalWatermarkStore(data_dir / "state" / "watermark.json"),
+    )

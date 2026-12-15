@@ -10,7 +10,7 @@ import httpx
 
 from tender_bid_agent.ingestion.client import FindATenderClient, build_http_client
 from tender_bid_agent.ingestion.pipeline import run_incremental
-from tender_bid_agent.ingestion.storage import LocalRawReleaseStore, LocalWatermarkStore
+from tender_bid_agent.ingestion.storage import local_stores
 
 
 def _aware_datetime(value: str) -> datetime:
@@ -34,8 +34,7 @@ def main(argv: Sequence[str] | None = None, http: httpx.Client | None = None) ->
     with http or build_http_client() as http_client:
         result = run_incremental(
             FindATenderClient(http_client),
-            LocalRawReleaseStore(data_dir / "raw"),
-            LocalWatermarkStore(data_dir / "state" / "watermark.json"),
+            local_stores(data_dir),
             now=datetime.now(UTC),
             since=args.since,
         )
@@ -44,7 +43,7 @@ def main(argv: Sequence[str] | None = None, http: httpx.Client | None = None) ->
     print(
         f"{result.releases_seen} notices checked, "
         f"{result.insurance_saved} insurance tenders saved, "
-        f"{result.invalid} invalid. Saved: {saved}"
+        f"{result.quarantined} quarantined. Saved: {saved}"
     )
     return 0
 
