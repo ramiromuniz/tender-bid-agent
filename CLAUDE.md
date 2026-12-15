@@ -84,7 +84,7 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
 
 - [x] **M0 Foundations:** repo structure, uv, ruff, mypy, pytest, pre-commit, GitHub Actions CI, PR template, branch protection, README skeleton, DECISIONS.md, docs/learning-log.md
 - [x] **M1 Ingestion:** Find a Tender client (check the current API docs first, don't guess endpoints), filter insurance tenders, Pydantic models for notices and lots, save raw JSON, tests using recorded fixtures (no live API calls in CI)
-- [ ] **M2 Azure foundations:** budget alert, resource group, Bicep, Key Vault, Storage, managed identity, GitHub OIDC; ingestion running as a timer-triggered Azure Function
+- [x] **M2 Azure foundations:** budget alert, resource group, Bicep, Key Vault, Storage, managed identity, GitHub OIDC; ingestion running as a timer-triggered Azure Function
 - [ ] **M3 Knowledge + rules + extraction:** fictional insurer's appetite and policy docs, YAML rules engine (bid / no-bid / refer), field extraction with Document Intelligence + Azure OpenAI structured outputs; start the golden dataset
 - [ ] **M4 Evals:** golden set (I label tenders myself), per-field extraction metrics, decision accuracy, eval gate in CI
 - [ ] **M5 Retrieval:** AI Search hybrid search over insurer docs, citations, retrieval metrics (Recall@k, MRR), insurer knowledge base exposed as an MCP server
@@ -109,7 +109,12 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
   template): Flex Function App `func-tenderbid-dev-uks`, storage `sttenderbiddevuks` (shared keys off; containers raw/quarantine/state/app-package),
   App Insights, Key Vault (empty, RBAC), GitHub OIDC identity `id-tenderbid-github` (main branch only, Website Contributor on the Function App).
   Timer function `functionapp/function_app.py` + `deploy.yml` workflow (needs repo variables AZURE_CLIENT_ID/TENANT_ID/SUBSCRIPTION_ID).
-- **Next:** merge the deploy PR, confirm the first hourly run in App Insights and a tender in `raw/releases/`. Then M2 wrap-up questions.
+- **2026-12-15:** M2 done. Deploy workflow green after two fixes: repo variables AZURE_CLIENT_ID/TENANT_ID/SUBSCRIPTION_ID set;
+  OIDC subject is now GitHub's ID-based format `repo:ramiromuniz@73760479/tender-bid-agent@1494894064:ref:refs/heads/main` (PR #7).
+  First hourly run 20:00 UTC: 34 notices checked, Belfast tender saved to `raw/releases/`. Infra deploys: `az deployment group create`
+  from a local checkout (not from CI yet). Flex has no portal code editor; the deployed zip is in the `app-package` container.
+- **Next:** M3 Knowledge + rules + extraction. Brief the concepts first, then choices (insurer name, rules format). Quote Azure OpenAI
+  and Document Intelligence costs before creating them. Budget alert still declined; re-raise once before trial ends (~2027-01-12).
   Later (M8): quarantine-count metric + alert, circuit breaker on high invalid rate. Consider a Bicep build check in CI.
 - **Notes for future sessions:** Windows dev machine. PowerShell 5.1 adds a BOM when writing UTF-8, which breaks TOML: write files with the Write tool or Python, not `Set-Content`.
   Third-party GitHub Actions are pinned to commit SHAs (setup-uv has no floating major tag).
