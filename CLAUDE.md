@@ -103,13 +103,17 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
   watermark (D009: overlap 5 min, at-least-once, idempotent), CLI `python -m tender_bid_agent.ingestion`. 46 tests on recorded
   fixtures (OGL, `parties` stripped). Verified live: Belfast City Council tender (liability + motor fleet lots) saved.
   API facts (checked 2026-12-13): no API key, no CPV filter server-side, lot CPVs live on `tender.items[].relatedLot`, `documents` usually empty.
-- **Next:** M2 Azure foundations. Before creating anything paid: budget alert first, and tell Ramiro the cost.
-  Carry into M2: Blob-backed `RawReleaseStore`/`WatermarkStore`; watermark only moves forward (`max`); quarantine invalid releases
-  (dead-letter) instead of dropping them; confirm the Functions timer trigger runs as a singleton.
-  Later (M8): invalid-count metric + alert, circuit breaker on high invalid rate.
+- **2026-12-15:** M2 in progress. Done: Azure free trial (own tenant, $200, ends ~2027-01-12), resource group
+  `rg-tenderbid-dev-uks` (UK South), Azure CLI + Bicep installed. Ramiro declined a budget alert (monitors manually; Log Analytics
+  capped at 1 GB/day instead). PR #5: quarantine, forward-only watermark, Blob stores. `infra/main.bicep` deployed (portal custom
+  template): Flex Function App `func-tenderbid-dev-uks`, storage `sttenderbiddevuks` (shared keys off; containers raw/quarantine/state/app-package),
+  App Insights, Key Vault (empty, RBAC), GitHub OIDC identity `id-tenderbid-github` (main branch only, Website Contributor on the Function App).
+  Timer function `functionapp/function_app.py` + `deploy.yml` workflow (needs repo variables AZURE_CLIENT_ID/TENANT_ID/SUBSCRIPTION_ID).
+- **Next:** merge the deploy PR, confirm the first hourly run in App Insights and a tender in `raw/releases/`. Then M2 wrap-up questions.
+  Later (M8): quarantine-count metric + alert, circuit breaker on high invalid rate. Consider a Bicep build check in CI.
 - **Notes for future sessions:** Windows dev machine. PowerShell 5.1 adds a BOM when writing UTF-8, which breaks TOML: write files with the Write tool or Python, not `Set-Content`.
   Third-party GitHub Actions are pinned to commit SHAs (setup-uv has no floating major tag).
   Interview questions: focus on AI/system design, not git mechanics (Ramiro's preference).
   After Ramiro says a PR is merged, verify with `gh pr view` before branching from `main`.
 
-- **IMPORTANT:** I need you to not be verobse in your answers. I want to read the code and understand it, not read a long explanation. If you need to explain something, do it in a few sentences with a concrete example. Make sure the concept is clear and the example is relevant. If you can't explain it in a few sentences, break it down into smaller parts.
+- **IMPORTANT:** I need you to not be verobse in your answers. I want to read the code and understand it, not read a long explanation. If you need to explain something, do it in a few sentences with a concrete example. Make sure the concept is clear and the example is relevant. If you can't explain it in a few sentences, break it down into smaller parts. No analogies

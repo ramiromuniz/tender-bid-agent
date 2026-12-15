@@ -1,0 +1,53 @@
+# Continuous deployment: after every merge to main, package the code and upload it to the Function App.
+# Signs in to Azure with OIDC (no stored password): Azure trusts tokens for this repo's main branch only
+# (see the federated credential in infra/main.bicep).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # manual "Run workflow" button, still main-only because of the OIDC trust
+
+permissions:
+  contents: read
+  id-token: write # lets the job ask GitHub for an OIDC token
+
+# Never run two deploys at once; queue the newer one instead of cancelling a deploy halfway.
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest # Linux, same OS as the Function App, so compiled packages match
+    timeout-minutes: 15
+    # No `environment:` here on purpose: it would change the OIDC subject and break the trust rule.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # Package layout the Functions host expects:
+      #   function_app.py, host.json at the root
+      #   .python_packages/lib/site-packages/  our code + locked dependencies
+      - name: Build package
+        run: |
+          mkdir -p package
+          cp functionapp/function_app.py functionapp/host.json package/
+          uv export --frozen --no-dev --no-hashes --no-emit-project -o requirements.txt
+          uv pip install --python 3.12 --target package/.python_packages/lib/site-packages -r requirements.txt .
+
+      - name: Sign in to Azure (OIDC)
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Function App
+        uses: Azure/functions-action@c5060b3b8bb1ebbcb531abd00c822ecbaa8ea656 # v1.5.7
+        with:
+          app-name: func-tenderbid-dev-uks
+          package: package

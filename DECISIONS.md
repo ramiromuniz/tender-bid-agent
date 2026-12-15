@@ -109,3 +109,14 @@ One short entry per real decision: context, options, choice, why. Newest at the 
   watermark only if it is later than the stored one.
 - **Why:** Nothing is dropped silently; quarantined notices can be inspected and re-processed after a model fix.
   A slow run finishing late can't pull the watermark back. Alerts on quarantine counts come later with monitoring.
+
+## D014: Hourly ingestion on Functions Flex Consumption; package built on the GitHub runner (2026-12-15)
+
+- **Context:** Ingestion must run hourly without a laptop, cheaply, with no stored secrets.
+- **Choice:** Flex Consumption plan (512 MB, max 1 instance), Python 3.12, timer `0 0 * * * *` (UTC). The deploy workflow
+  builds the package on `ubuntu-latest` (locked deps from `uv.lock` + our package into `.python_packages`) and uploads it
+  with `Azure/functions-action` after OIDC sign-in. No remote build.
+- **Why:** Flex is Microsoft's current serverless plan; 720 runs/month sit far inside the 250k executions / 100k GB-s free grant.
+  Building on the runner installs exactly the versions in `uv.lock` (remote build would re-resolve `requirements.txt`).
+  The timer takes a blob lock in host storage, so runs never overlap; idempotent saves make any repeat harmless.
+- **Infra:** `infra/main.bicep`; first deployed from the portal (custom template), later via `az deployment group create`.

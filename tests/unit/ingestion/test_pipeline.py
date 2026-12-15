@@ -16,32 +16,9 @@ from tender_bid_agent.ingestion.pipeline import (
     run_incremental,
 )
 from tender_bid_agent.ingestion.storage import local_stores
+from tests.conftest import FakeApi
 
 NOW = datetime(2026, 12, 13, 12, 0, tzinfo=UTC)
-
-
-class FakeApi:
-    """Serves the two recorded pages and remembers every request."""
-
-    def __init__(self, page_1: dict[str, Any], page_2: dict[str, Any]) -> None:
-        self.pages = (page_1, page_2)
-        self.requests: list[httpx.Request] = []
-
-    def __call__(self, request: httpx.Request) -> httpx.Response:
-        self.requests.append(request)
-        page = self.pages[1] if "cursor" in request.url.params else self.pages[0]
-        return httpx.Response(200, content=json.dumps(page).encode())
-
-    def http(self) -> httpx.Client:
-        return httpx.Client(base_url=DEFAULT_BASE_URL, transport=httpx.MockTransport(self))
-
-    def client(self) -> FindATenderClient:
-        return FindATenderClient(self.http(), sleep=lambda _: None)
-
-
-@pytest.fixture
-def api(page_1: dict[str, Any], page_2: dict[str, Any]) -> FakeApi:
-    return FakeApi(page_1, page_2)
 
 
 def test_saves_only_insurance_releases(api: FakeApi, tmp_path: Path) -> None:
