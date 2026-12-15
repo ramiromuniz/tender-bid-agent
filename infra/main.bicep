@@ -8,8 +8,8 @@
 @description('Azure region for all resources.')
 param location string = resourceGroup().location
 
-@description('GitHub repo (owner/name) allowed to deploy, from its main branch only.')
-param githubRepo string = 'ramiromuniz/tender-bid-agent'
+@description('GitHub repo allowed to deploy, from its main branch only, as GitHub writes it in OIDC tokens: owner@ownerId/repo@repoId (ids from: gh api repos/<owner>/<repo>).')
+param githubRepo string = 'ramiromuniz@73760479/tender-bid-agent@1494894064'
 
 @description('Object id of a person who may read the saved tenders in the portal. Empty = nobody.')
 param dataReaderPrincipalId string = ''
