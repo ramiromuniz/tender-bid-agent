@@ -112,4 +112,4 @@ So we use real notices + realistic tender packs we write ourselves (this also gi
   Interview questions: focus on AI/system design, not git mechanics (Ramiro's preference).
   After Ramiro says a PR is merged, verify with `gh pr view` before branching from `main`.
 
-- **IMPORTANT:** I need you to not be verobse in your answers. I want to read the code and understand it, not read a long explanation. If you need to explain something, do it in a few sentences with a concrete example. Make sure the concept is clear and the example is relevant. If you can't explain it in a few sentences, break it down into smaller parts.
+- **IMPORTANT:** I need you to not be verobse in your answers. I want to read the code and understand it, not read a long explanation. If you need to explain something, do it in a few sentences with a concrete example. Make sure the concept is clear and the example is relevant. If you can't explain it in a few sentences, break it down into smaller parts. No analogies
