@@ -47,3 +47,30 @@ Merged in PR #3 (2026-12-13).
   a skipped notice and it's never seen again. With schema drift (the API renames a field), every notice fails and runs "succeed" with 0 saved for weeks.
   Fixes: quarantine (dead-letter) raw failures for re-processing; metric + alert on invalid count / zero-saved streaks; circuit breaker that fails the
   run (watermark doesn't move) if the invalid rate is above a threshold.
+
+---
+
+## M2 Azure foundations (general AI engineering questions)
+
+Deployed 2026-12-15 (PRs #5, #6, #7). First hourly run at 20:00 UTC: 34 notices checked, 1 insurance tender saved.
+
+**Q1 (system design).** 10,000 PDF contracts/day; an LLM extracts 15 fields into a database. Failures, duplicates, cost?
+- *My answer:* SHA-256 duplicate check before the LLM; OCR → LLM structured output → Pydantic validation; LLM-as-judge against the
+  source; write to the DB schema. Retry with backoff, after 3 failures send to a human with the file and reason. Observability to trace
+  cost per step; cheaper models for easy jobs, stronger ones for orchestration.
+- *Feedback:* Strong. Add: queues between stages (absorb bursts, no lost work, dead-letter queue for failures); the hash as an
+  idempotency key in the DB (upsert by hash, so retries never duplicate rows); on validation failure, re-prompt once with the errors before
+  escalating; batch API (~half price, async) for non-urgent work; run the judge on a sample, not every document.
+
+**Q2 (why X not Y).** Serverless function, container or VM for: (a) nightly ticket summary, (b) real-time chat API on a hosted LLM,
+(c) your own open-source model on a GPU?
+- *My answer:* didn't know.
+- *Answer:* (a) serverless: short, scheduled, idle most of the day, pay per run. (b) container: always warm (no cold starts), streaming,
+  long requests, scales by adding copies. (c) VM (or a managed GPU endpoint): needs GPU drivers, model held in memory, full machine control.
+  Line: *serverless for short/bursty/scheduled work, containers for always-on services, VMs when you need the hardware or OS.*
+
+**Q3 (AI quality).** How do you know an LLM claim classifier is good enough to ship, and notice if it gets worse?
+- *My answer:* golden dataset with expected results; compare outputs to expected; run it as a regression pack on every change in CI/CD.
+- *Feedback:* Right core. Add: per-class metrics and which error is costlier (fraud recall vs precision); a hard CI gate (fail below a
+  threshold); production monitoring (weekly human review of a random sample, watch label distribution for drift); version prompts and
+  model names so every result is traceable.
