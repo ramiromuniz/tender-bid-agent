@@ -50,6 +50,17 @@ uv run python -m tender_bid_agent.ingestion --since 2026-12-01    # backfill fro
 
 Notice data: Open Government Licence v3.0.
 
+## Run in Azure
+
+`infra/main.bicep` creates a Function App (Flex Consumption, Python 3.12), storage (no account keys), App Insights,
+Key Vault and a GitHub OIDC identity. `functionapp/function_app.py` runs ingestion every hour on the hour (UTC),
+saving to Blob Storage (`raw/`, `quarantine/`, `state/`). Every merge to `main` deploys via `.github/workflows/deploy.yml`.
+
+```bash
+az deployment group what-if -g rg-tenderbid-dev-uks -f infra/main.bicep -p dataReaderPrincipalId=<your object id>
+az deployment group create  -g rg-tenderbid-dev-uks -f infra/main.bicep -p dataReaderPrincipalId=<your object id>
+```
+
 ## Project docs
 
 - [DECISIONS.md](DECISIONS.md): design decisions and why
